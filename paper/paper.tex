@@ -1,0 +1,1298 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{deepsea}{RGB}{13,83,102}
+\definecolor{rust}{RGB}{166,66,29}
+\definecolor{mist}{RGB}{226,242,243}
+\hypersetup{pdftitle={Finite-size bounds and local rigidity for square dispersion},pdfauthor={},
+  colorlinks=true,linkcolor=deepsea,citecolor=deepsea,urlcolor=deepsea}
+\ShortHeadings{Finite-size bounds and local rigidity for square dispersion}{}
+\firstpageno{1}
+% Keep the JMLR proof mark, ending the paragraph without an empty line of text.
+\renewenvironment{proof}{\par\noindent{\bfseries Proof\ }}{\unskip\nobreak\hfill\BlackBox\par\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\operatorname{disp}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ph}{\varphi}
+\newcommand{\del}{\Delta}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\lam}{\Lambda}
+\newcommand{\tk}{\mathcal T}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tfracp}{\tfrac{1}{\sqrt5}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\secref}[1]{Section~\ref{sec:#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\tint}{\int_{\R}}
+\begin{document}
+\title{Finite-size bounds and local rigidity for square dispersion}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How small can the largest empty axis-parallel rectangle be among $N$ points
+in the unit square? Write $d_N$ for the infimum of its area and
+$\gamma=1+2/\sqrt5$. Huang proved $Nd_N\to\gamma$. We show that the gap
+$\gamma-Nd_N$ is at most $C/\sqrt N$ and at least $c(\log N)/N$ for
+all sufficiently large $N$. We also identify the configurations seen at
+the mean spacing around a uniform random location in any asymptotically
+optimal sequence. Every subsequential law is a mixture of uniformly
+translated golden lattices with area-preserving diagonal scalings.
+The proof localizes a moving-strip inequality with three different weights.
+One weight changes sign. An induction on the number of points controls
+its boundary term. For the reverse estimate we construct a golden-lattice
+window with a prescribed area and a logarithmic shortage of points.
+\end{abstract}
+\begin{keywords}
+dispersion, empty rectangles, lattice point discrepancy, local limits,
+geometric rigidity
+\end{keywords}
+
+\section{Two questions about a finite square}\label{sec:intro}
+
+Imagine using a finite set of locations to detect every rectangular
+patch above a given area. A patch can be very thin in either direction.
+For instance, place one point at the centre of each cell
+in a $k$ by $k$ grid, with $k\ge2$. Consecutive columns leave an
+open strip of area $1/k$, even though a cell has area $1/k^2$. A very different arrangement, a sliced irrational lattice,
+keeps the largest empty area within a constant times the area per point.
+We ask how the boundary of a finite square affects the best constant
+and how much choice remains in the local pattern.
+
+For finite $P\subset[0,1]^2$ let $\D(P)$ be the supremum of the areas
+of open axis-parallel rectangles in the square which miss $P$. Points
+on their edges are allowed. Define
+\[
+ d_N=\inf_{\# P=N}\D(P),\qquad
+ \ph=\frac{1+\sqrt5}{2},\qquad \psi=1-\ph,\qquad
+ \gamma=\frac{\ph^3}{\sqrt5}=1+\frac{2}{\sqrt5}.
+\]
+\citet{kw} conjectured the value $\gamma$ for the lower limit of
+$Nd_N$. \citet{huang} proved convergence to this value. For $N\ge2$,
+\citet[Corollary 1.4]{huang} places $\gamma-Nd_N$ between
+$\gamma/(N+1)$ and $14/\log N$ and leaves its order open.
+
+\begin{theorem}[Finite-size gap]\label{thm:gap}
+There are absolute constants $c,C>0$ such that for all large $N$,
+\[
+ c\,\frac{\log N}{N}\ \le\ \gamma-Nd_N\ \le\ \frac{C}{\sqrt N}.
+\]
+The right inequality and nonnegativity hold for every $N\ge1$.
+More precisely, if $\D(P)\le a$, then
+$\#P\cdot a\ge\gamma-C\sqrt a$, after adjustment of $C$.
+\end{theorem}
+
+The estimates have different sources. The right inequality limits what
+\emph{any} configuration can gain from its boundary. For the left
+inequality we exploit a deficit in the number of lattice points in a
+rectangle. A deficit lets a fixed number of detectors protect a larger
+area. The logarithm rules out an error of order $1/N$. The two bounds
+still leave a gap.
+
+To specify the local pattern, use the lattices
+\[
+ \lam_s=\left\{\left(s(i+j\ph),\frac{i+j\psi}{s\sqrt5}\right)
+       \,\middle|\, i,j\in\Z\right\},\qquad s>0 .
+\]
+They have covolume one. Multiplication by $\ph^2$ in the quadratic
+integer ring gives $\lam_{s\ph^2}=\lam_s$. For $P_N$ with $N$ points
+and a uniform random centre $U$ in the square, consider the point measure
+\[
+ \Xi_N=\sum_{p\in P_N}\delta_{\sqrt N(p-U)} .
+\]
+Use the vague topology, given by testing against continuous functions
+of compact support. This records multiplicities, including possible
+collisions in a limit.
+
+\begin{theorem}[Random centres]\label{thm:local}
+Suppose $N\to\infty$, possibly along a subsequence, and
+$N\D(P_N)\to\gamma$. The laws of $\Xi_N$ are tight. Every point in
+the support of any weak subsequential limit is the counting measure of
+$u+\lam_s$ for some $u\in\R^2$ and $1\le s<\ph^2$.
+The limit law is a mixture over shapes of Haar translations on
+$\R^2/\lam_s$.
+\end{theorem}
+
+In particular, the limits are simple, have intensity one, and have no
+two points with a common coordinate. Each individual shape with its
+uniform translation law occurs. We leave open which mixtures can arise
+from deterministic configurations with only the centre randomized.
+A sparse set of added points can change the view at a specified centre.
+
+\subsection{What has to be localized}
+
+The moving strip of \citet{huang} records the time for which two
+points are consecutive in horizontal order. Its key inequality is
+integrated over the logarithm of strip height. For sets in general
+position \citet{kelvin} obtained a quadratic rigidity estimate for
+neighbours averaged over that logarithmic range. A fixed interval of height ratios has weight only
+$O(1/\log N)$ in this average. An error concentrated there can survive
+the estimate. Likewise, the lattice spectrum of \citet{lw} gives a
+classification once a lattice is known in advance. Here the local
+limit starts as a general point measure.
+
+We pick the height scale \emph{before} integration. A common cutoff
+on the three terms of the strip inequality destroys the cancellation at
+the golden shape. Instead, finite shifts of a single logistic function
+give three weights which preserve both the value and its first variation.
+A sign change in the weight of the point count makes it important to
+estimate how much time is lost near the two horizontal boundaries.
+The same estimate at a specified height controls visible pairs in a
+fixed observation window. We then propagate an equality for pairs to
+recover a whole lattice.
+
+The two directions of \thmref{gap} use independent arguments.
+Sections~\ref{sec:sweep}--\ref{sec:budget} give the universal bound.
+Sections~\ref{sec:band}--\ref{sec:lattice} prove \thmref{local}.
+Readers interested in the shortage construction can go directly to
+\secref{reverse}.
+
+\section{The moving strip}\label{sec:sweep}
+
+Call $P$ generic if its points are interior and both coordinate
+projections are injective on $P$. We first work with generic sets.
+A pair $e$ ordered from left to right is \emph{visible} if its open
+spanning rectangle is empty. Write $w$ and $v$ for the horizontal
+and vertical gaps, and $l<h$ for the endpoint heights. Among points
+strictly between the two vertical lines through the endpoints, let $b$
+be the highest level below $l$ and $b'$ the lowest above $h$. Use $0$
+or $1$ if the corresponding set is empty. Write
+\[
+ D=l-b,\qquad U=b'-h,\qquad H=b'-b=v+D+U .
+\]
+The open box between the endpoint abscissas and levels $b,b'$ is empty.
+Thus $wH\le a$ whenever $\D(P)\le a$.
+
+Consider the strip with heights in $(y,y+s]$, for $0\le y<1-s$.
+The two points are consecutive in horizontal order precisely on
+\[
+ [\max(b,h-s),\min(l,b'-s)).
+\]
+A reversed interval is empty. Its length is
+\begin{equation}\label{eq:tent}
+ T_e(s)=\max\{0,\min(s-v,D,U,H-s)\}.
+\end{equation}
+The pair is active for $v<s<H$. Formula~\eqn{tent} makes sense for
+all $s>0$ and vanishes for $s\ge1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.83, every node/.style={font=\small}]
+\fill[mist] (0,1.1) rectangle (5.3,3.45);
+\draw[gray] (0,0) rectangle (5.3,4.55);
+\draw[deepsea,dashed] (1,0.55) rectangle (4.25,4.1);
+\draw[rust,thick] (1,1.55) rectangle (4.25,2.85);
+\foreach \x/\y in {1/1.55,4.25/2.85,1.9/4.1,3.6/.55,.35/2.4,4.9/1.8}
+  \fill[deepsea] (\x,\y) circle (.082);
+\node[below left] at (1,1.55) {$p$};
+\node[above right] at (4.25,2.85) {$q$};
+\node[below] at (3.6,.55) {$b$};
+\node[below left,inner sep=2pt] at (1.9,4.1) {$b'$};
+\draw[<->] (2.55,.6)--node[right]{$D$}(2.55,1.5);
+\draw[<->] (2.55,1.6)--node[right]{$v$}(2.55,2.8);
+\draw[<->] (2.55,2.9)--node[right]{$U$}(2.55,4.05);
+\draw[<->] (1,-.26)--node[below]{$w$}(4.25,-.26);
+\begin{scope}[shift={(6.25,.55)}]
+\draw[->] (0,0)--(6.9,0) node[below]{$s$};
+\draw[->] (0,0)--(0,3.5) node[right]{$T_e(s)$};
+\draw[gray,densely dotted] (0,1.6)--(4.08,1.6);
+\node[left] at (0,1.6) {$D$};
+\draw[deepsea,very thick] (0,0)--(2.08,0)--(3.68,1.6)--(4.08,1.6)--(5.68,0)--(6.3,0);
+\draw[dashed,gray] (3.68,0)--(3.68,1.6) (4.08,0)--(4.08,1.6);
+\node[below left] at (2.08,0) {$v$};
+\node[below left] at (3.68,0) {$v+D$};
+\node[below right] at (4.08,0) {$v+U$};
+\node[below right] at (5.68,0) {$H$};
+\node[rust] at (3.45,2.72) {$D<U$};
+\end{scope}
+\end{tikzpicture}
+\caption{The shaded strip sees $p,q$ as neighbours. The dashed box is
+empty inside. The plot gives their time as neighbours when the strip
+moves vertically. The two middle breakpoints coincide at equality.}
+\label{fig:strip}
+\end{figure}
+
+\begin{lemma}[Strip estimates]\label{lem:sweep}
+Let $N=\#P$, assume $\D(P)\le a$, and let sums run over visible pairs. For every $s>0$,
+\begin{align}
+ \sum_e T_e(s)&\le Ns,&
+ \#\{e:v_e<s<H_e\}&\le3N, \label{eq:count}\\
+ \sum_e w_e T_e(s)&\ge1-s-2a/s .\label{eq:span}
+\end{align}
+If $0<s<1/2$ and $Q(s)$ counts points of height at most $s$ or at
+least $1-s$, then
+\begin{equation}\label{eq:miss}
+ 0\le D_P(s)\defeq N-\sum_e T_e(s)/s\le Q(s)+1/s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We recall the counting argument of \citet[Lemmas 2.2--2.3]{huang}.
+At any legal placement the number of gaps is the number of points in
+the strip minus one if it is nonempty, and zero otherwise. Integrate in
+$y$. Each point participates for at most $s$, and each point outside the
+two boundary bands for exactly $s$. This gives the first estimate and
+\eqn{miss}. When $2a\le s<1$, the strip contains a point, and the
+margins to the leftmost and rightmost points are at most $a/s$ each.
+The sum of the widths telescopes. Integration gives a lower bound
+of $(1-s)(1-2a/s)$, sufficient for \eqn{span}. Outside this range the
+right hand side of \eqn{span} is nonpositive.
+
+For the active count, inspect the strip ending at the higher endpoint
+$h$, allowing its bottom to be negative for this inspection. If the pair
+is consecutive, assign it to the higher endpoint and the side of its
+neighbour. There are at most two such assignments per point.
+Otherwise a point between the two abscissas has height in $(h-s,l)$.
+The level $b$ is then attained by a point, and the endpoints are
+consecutive in $(b,b+s]$ since $s<H$. Assign the pair to that point
+at height $b$. Its abscissa lies in only one such gap. This gives the
+remaining $N$ assignments.
+\end{proof}
+
+For instance, take the four points
+$(.2,.35),(.8,.6),(.5,.15),(.4,.9)$. For the first pair,
+$(v,D,U,H)=(.25,.2,.3,.75)$. A strip of height $.5$ sees this pair
+for $.2$ units of travel. Enlarging the strip to $.7$ reduces the time
+to $.05$.
+
+
+\section{A localized inequality for one pair}\label{sec:pair}
+
+Fix a reference height $\tau>0$. To avoid a conflict with the
+vertical clearance $U$, use $u$ for the fraction of the area cap
+used by a visible pair. Put
+\[
+ t=\log(H/\tau),\quad r=v/H,\quad p=(v+D)/H,\quad
+ q=(v+U)/H,\quad u=wH/a .
+\]
+Then $0<r\le p,q\le1$, $p+q=1+r$ and $0\le u\le1$.
+With $x=s/H\in[r,1]$, the tent $X(x)=T_e(Hx)/H$ is
+\[
+ X(x)=(x-r)-(x-p)_+-(x-q)_+.
+\]
+We seek functions $f,A,B$ on the logarithmic height axis for which
+\begin{equation}\label{eq:J}
+ J_t(r,p,q,u)=
+ \int_r^1\left(uX(x)f(t+\log x)
+  -\frac{X(x)}x A(t+\log x)-B(t+\log x)\right)\frac{\dd x}{x}
+ \le0 .
+\end{equation}
+The three terms will be summed using the horizontal span, the point
+count and the active count of \lemref{sweep}, respectively.
+
+\subsection{Choosing three weights}\label{sec:weights}
+
+Use the constants
+\[
+ m=\ph^{-1},\qquad \rho=\ph^{-3}=2m-1,\qquad
+ \ell=\log\ph,\qquad c_0=\ph+2,
+\]
+\[
+ \alpha=-m+6\ell/c_0,\qquad \beta=m^2-2\ell/c_0,
+ \qquad \kappa=\alpha+3\beta=1/\gamma .
+\]
+The golden parameters are $(r,p,q,u)=(\rho,m,m,1)$.
+At this shape the integrand $k=X-\alpha X/x-\beta$ of the
+unweighted inequality in \citet[Section 3]{huang} has integral zero
+against $\dd x/x$. A first attempt is to multiply all three terms by
+the same window $g(t+\log x)$. There is a simple obstruction for
+$g\ge0$ with $0<\int \ee^{-t}g(t)\dd t<\infty$. Integrating the proposed
+inequality in $t$ against $\ee^{-t}$ would force $\int_\rho^1 k(x)\dd x\le0$.
+But the triangular tent gives
+\[
+ \int_\rho^1 k(x)\dd x=m^4-\alpha\kappa\ell-\beta(1-\rho)>0.010 .
+\]
+For example $2.236067<\sqrt5<2.236068$ and
+$.4811<\ell<.4813$ suffice, with the latter bounds obtained by
+using $2(\rho+\rho^3/3+\rho^5/5)$ for $\log((1+\rho)/(1-\rho))$
+with remainder at most $2\rho^7/(7(1-\rho^2))$.
+
+Let $Sg(t)=g(t-\ell)$ and put $R=1+S+S^2$, $Q=1-S-S^2$.
+Start with the logistic function and its derivative
+\[
+ P_0(t)=\frac{\ee^t}{1+\ee^t},\qquad W(t)=P_0'(t)=
+ \frac{\ee^t}{(1+\ee^t)^2}.
+\]
+Here $P_0$ is unrelated to the point set. Define
+\begin{align}
+ h&=(2\ph^3 S^3-\ph SR)W/c_0,&
+ L&=(S-S^3)P_0/c_0,\notag\\
+ j&=-mh+RL,& k_0&=m^2h+QL,\label{eq:shifts}\\
+ f&=h+h',& A&=j-j',\qquad B=k_0.\notag
+\end{align}
+The shifts preserve integrals and $\int L=2\ell/c_0$ by writing
+$L$ as a moving integral of $W$. Since $\int W=1$, we obtain
+\begin{equation}\label{eq:masses}
+ \int f=1,\qquad \int A=\alpha,\qquad \int B=\beta.
+\end{equation}
+All integrals without limits in this section are over $\R$.
+The functions $h,L,j,k_0$ and their first derivatives tend to zero
+exponentially at both ends, which justifies these computations.
+
+\begin{lemma}[Pair inequality]\label{lem:pair}
+The functions in \eqn{shifts} satisfy \eqn{J} for all $t\in\R$
+and all the indicated parameters. They satisfy $f,B>0$, $|A|\le f$
+and $f(t)\le256\ee^{-2|t|}$. At the golden parameters $J_t=0$.
+\end{lemma}
+
+\subsection{Cancellation and the two variable reductions}
+
+For $0<b\le1$ write $I_b g=\int_{t+\log b}^t g(y)\dd y$ and set
+\begin{align*}
+ C_t(b)&=\int_b^1(x-b)
+    \bigg(f(t+\log x)-\frac{A(t+\log x)}x\bigg)\frac{\dd x}{x},\\
+ E_t(b)&=I_b B,\qquad F_t=\int_r^1 X(x)f(t+\log x)\frac{\dd x}{x}.
+\end{align*}
+Integrating by parts, using the derivatives of $xh(t+\log x)$
+and $j(t+\log x)/x$, gives
+\begin{align}
+ C_t(b)&=(1-b)(h+j)(t)-b I_b h-I_b j,\label{eq:primitive}\\
+ J_t&=C_t(r)-C_t(p)-C_t(q)-E_t(r)-(1-u)F_t.\label{eq:hinge}
+\end{align}
+In particular $C_t(1)=E_t(1)=0$. Let
+$G_t(r)=C_t(r)-2C_t((1+r)/2)-E_t(r)$.
+Since $I_\rho=R I_m$, $2-R=Q$ and $2m-\rho R=mQ+m^2R$,
+\[
+ G_t(\rho)=I_m\big((mQ+m^2R)h+Qj-Rk_0\big)=0.
+\]
+The derivative of $-E_t(r)$ contributes $+B(t+\log r)/r$.
+This endpoint term will be essential for the factorization of $G_t'$.
+
+The rest of the proof uses finite polynomial identities.
+We give the tests and their derivation here, and a short recipe for
+reproducing every coefficient in Appendix~\ref{sec:cert}.
+For $z>0$ put
+\[
+ w_0(z)=f(\log z)/z^2,\qquad a_0(z)=A(\log z)/f(\log z).
+\]
+The first group of coefficient tests gives the weight bounds in
+\lemref{pair} and
+\begin{equation}\label{eq:derivs}
+ w_0'(z)<0,\qquad a_0'(z)<0,\qquad a_0''(z)>0 .
+\end{equation}
+In particular $A$ is allowed to change sign. In fact $A(\log 100)<0$.
+
+\paragraph{Reduction to equal clearances or an endpoint.}
+Fix $Z=\ee^t$. Differentiating with respect to $x$ gives
+\[
+ C_t''(x)=\frac{xf(t+\log x)-A(t+\log x)}{x^2}
+        =V(x)H_0(x),
+\]
+where $V(x)=Z^2 w_0(Zx)$ and $H_0(x)=x-a_0(Zx)$.
+Thus $V$ is positive and strictly decreasing, and $H_0'$ is positive
+and decreasing. Consider $S_0(x)=C_t(x)+C_t(1+r-x)$ on
+$[r,(1+r)/2]$. If $S_0''(x)=0$ in its interior and $y=1+r-x$,
+then $H_0(x)<0<H_0(y)$ by strict increase. Consequently
+\[
+ S_0'''(x)=V'(x)H_0(x)-V'(y)H_0(y)
+       +V(x)H_0'(x)-V(y)H_0'(y)>0 .
+\]
+Every interior zero of $S_0''$ crosses from negative to positive,
+so it cannot be positive and later negative. A value of $S_0$ below
+both endpoints would force a negative and then a positive first
+derivative. Since $S_0'((1+r)/2)=0$, two further applications of the
+mean value theorem would contradict the curvature property. It follows
+by symmetry that
+\begin{equation}\label{eq:maximum}
+ J_t\le\max\{G_t(r),-E_t(r)\}-(1-u)F_t .
+\end{equation}
+
+\paragraph{Sign on the symmetric line.}
+Write $x=Zr$, $y=Z(1+r)/2$, and
+\[
+ D_0(x)=(x+\ph)^2(x+\ph^2)^2(x+\ph^3)^2(x+\ph^4)(x+\ph^5).
+\]
+The second group of coefficient tests gives
+\begin{equation}\label{eq:factor}
+ c_0D_0(x)D_0(y)G_t'(r)=(y-\ph^2 x)\,\mathcal Q(x,y).
+\end{equation}
+For $u_0>0$ and $v_0\ge0$ the polynomial has the properties
+\begin{align}
+ &\mathcal Q(16u_0,23u_0+v_0)>0,\qquad
+   \mathcal Q(16u_0,23u_0+v_0)\ge v_0^8,\label{eq:cone}\\
+ &v_0\longmapsto\mathcal Q(16u_0+2v_0,23u_0+v_0)
+   \text{ is nonincreasing}.\notag
+\end{align}
+The breakpoint $r_0=8/15$ is chosen for these coefficient signs.
+For $0<r\le r_0$ take $u_0=Zr/16$ and $v_0=Z(8-15r)/16$ in the
+first line. Since
+\[
+ y-\ph^2x=Z(\ph^2-1/2)(\rho-r),
+\]
+$G_t$ increases strictly up to $\rho$ and decreases strictly from
+$\rho$ to $r_0$. For $r\ge r_0$, take $u_0=Z/30$ and
+$v_0=Z(r-r_0)/2$ in the second line. Now $G_t'$ can change sign
+only from negative to positive. The values $G_t(\rho)=G_t(1)=0$
+therefore give
+\begin{equation}\label{eq:strictr}
+ G_t(r)<0\qquad(0<r<1,\ r\ne\rho).
+\end{equation}
+For strictness on the last interval, any return to zero before $1$
+requires a strictly positive derivative somewhere. It stays positive
+thereafter. Equations~\eqn{maximum} and \eqn{strictr}, with $B,f>0$,
+prove \lemref{pair} subject only to the explicit algebra in the appendix.
+
+
+\section{Boundary control by induction}\label{sec:budget}
+
+Put $D_P(s)=N-\sum_e T_e(s)/s$ for every $s>0$.
+For $s=\tau\ee^\xi$, the variables in \eqn{J} satisfy
+$\xi=t+\log x$. Thus the integral for an individual edge has
+integrand
+\[
+ \frac{w_e}a T_e(s) f(\xi)
+   -\frac{T_e(s)}s A(\xi)
+   -\ind_{\{v_e<s<H_e\}}B(\xi)
+\]
+over $\xi\in\R$, with endpoint values immaterial. Write
+$L_e(\tau)=-J_t(r,p,q,u)\ge0$. Combining the three estimates in
+\lemref{sweep} with \eqn{masses} gives
+\begin{equation}\label{eq:budget}
+ a\sum_e L_e(\tau)
+ \le \kappa Na-1
+    +\tint (s+2a/s) f(\xi)\dd\xi
+    +\tint aD_P(s)|A(\xi)|\dd\xi .
+\end{equation}
+Indeed the point-count term on the right before taking absolute
+values is $a(N-D_P(s))A(\xi)$. The last integral accounts for a
+possible negative $A$. Ignoring it would invalidate the estimate.
+
+\begin{lemma}[Universal lower bound]\label{lem:universal}
+There is a constant $K\ge4$ such that
+$\gamma-K\sqrt a\le Na$ for every $\D(P)\le a$.
+\end{lemma}
+
+\begin{proof}
+For generic sets argue by strong induction on $N$. Use the same $K$
+at every stage. A counterexample has $a<1/2$ and
+$Na<\gamma-K\sqrt a$. The empty set cannot be a counterexample.
+We claim that for this set
+\begin{equation}\label{eq:strongind}
+ a D_P(s)\le 2\gamma s+a/s\qquad(s>0).
+\end{equation}
+When $s\ge1/2$, use $D_P(s)\le N$. For smaller $s$, \eqn{miss}
+reduces the claim to $a Q(s)\le2\gamma s$. This holds if $Q(s)=0$.
+Otherwise keep only the points with heights in $(s,1-s)$ and rescale
+the remaining rectangle to a square. It contains fewer points, is
+still generic, and has dispersion at most $a/(1-2s)$.
+The induction hypothesis gives
+\[
+ a(N-Q(s))\ge \gamma(1-2s)-K\sqrt a\sqrt{1-2s}
+             \ge \gamma(1-2s)-K\sqrt a .
+\]
+Subtracting from the assumed strict upper bound on $Na$ proves the claim.
+The cancellation of $K\sqrt a$ allows the induction to close.
+
+In \eqn{budget} take $\tau=\sqrt a$. The two integrals together are at
+most $M\sqrt a$, where
+\[
+ M=\tint\left((\ee^\xi+2\ee^{-\xi})f(\xi)
+          +(2\gamma\ee^\xi+\ee^{-\xi})|A(\xi)|\right)\dd\xi<\infty
+\]
+by \lemref{pair}. Nonnegativity of all losses implies
+$\gamma-Na\le\gamma M\sqrt a$, a contradiction for
+$K=\max(4,\gamma M)$.
+
+For a general point set, move the points into generic position by
+less than $\eta$ in each coordinate. An empty rectangle for either
+configuration, shrunk by $\eta$ on each side, is empty for the other.
+The area loss is at most $4\eta$, also when a side disappears.
+Letting $\eta\downarrow0$ proves the result.
+\end{proof}
+
+Taking infima, or using a sequence with dispersion decreasing to
+$d_N$, proves $\gamma-Nd_N\le K\sqrt{d_N}$. The known bound
+$d_N\le\gamma/(N+1)$ is recovered in \secref{reverse}. This proves
+the right side of \thmref{gap}.
+
+For the remaining strip estimates and throughout \secref{band} we
+return to generic sets with $\D(P)\le a$. Section~\ref{sec:window}
+uses perturbation to handle arbitrary configurations.
+Now \lemref{universal} applies inside \emph{every} middle rectangle. Put $\delta=Na-\gamma+K\sqrt a\ge0$.
+The same subtraction gives $aQ(s)\le\delta+2\gamma s$ when $s<1/2$.
+For $s\ge1/2$ use $aD_P(s)\le Na\le\delta+2\gamma s$. Consequently
+\begin{equation}\label{eq:uniform}
+ a\sum_e L_e(\tau)\le C_1\big(\delta+\tau+a/\tau\big)
+ \qquad\text{for every }\tau>0
+\end{equation}
+by \eqn{budget}. Here and below the displayed constants are independent
+of $P,N,a,\tau$ unless dependence is indicated. The excess in $\delta$
+matters. Adding $\lfloor N^{3/4}\rfloor$ points in generic position
+at heights $o(N^{-1/2})$ above the bottom of a nearly optimal set costs little in normalized dispersion,
+but each such point contributes almost its entire unit to $D_P(s)$
+at height $N^{-1/2}$.
+
+\section{What a fixed band of heights controls}\label{sec:band}
+
+A pair with endpoints in a small window can have its two blockers
+arbitrarily far away in the rescaled coordinates. A compactness
+argument applied only to the endpoint heights would miss this case.
+
+\begin{lemma}[Loss at a specified scale]\label{lem:band}
+For every $K_0,d>0$ there exists $c>0$ such that
+\[
+ \frac{v_e}{\tau}\le K_0,\qquad
+ \frac{H_e-v_e}{\tau}\ge d
+ \quad\Longrightarrow\quad
+ L_e(\tau)\ge c\big((r_e-\rho)^2+1-u_e\big).
+\]
+There is no upper bound on $H_e/\tau$ in the hypotheses.
+\end{lemma}
+
+\begin{proof}
+Write $Z=H_e/\tau=\ee^t$. We have $Zr\le K_0$ and $Z(1-r)\ge d$.
+The interval $[Zr+d/2,Zr+d]$ is contained in $[Zr,Z]$, so
+\[
+ E_t(r)=\int_{Zr}^Z B(\log x)\frac{\dd x}{x}
+ \ge \frac{d}{2(K_0+d)}
+     \min_{d/2\le x\le K_0+d}B(\log x)=:b>0.
+\]
+First consider $r\ge\rho/2$. Then $d\le Z\le 2K_0/\rho$
+and $r\le1-d\rho/(2K_0)$. On this compact range
+$-G_t(r)\ge c_2(r-\rho)^2$. Indeed \eqn{strictr} handles the
+complement of a neighbourhood of $\rho$. In that neighbourhood
+\eqn{factor} gives $G_t'(r)=(\rho-r)$ times a continuous strictly
+positive function by \eqn{cone}. Integrate the resulting bound
+from $\rho$.
+
+For $0<r\le\rho/2$ put $\lambda=\min(1,d)\rho/4$ and
+$r'=r+\lambda/Z$. Then $r'\le3\rho/4$, $Zr'\le K_0+1$.
+For $r\le h_1\le r'$, use \eqn{factor} with
+$x=Zh_1$, $y=Z(1+h_1)/2$. We have
+$y-\ph^2x\ge c_3 Z$ and $Z(8-15h_1)/16\ge Z/4$.
+Thus the numerator in \eqn{factor} is at least $c_4 Z^9$.
+The denominator is at most $c_5 Z^8$ since $x\le K_0+1$,
+$y\le Z$ and $Z\ge d$. This gives
+\[
+ -G_t(r)\ge G_t(r')-G_t(r)\ge c_6 Z(r'-r)=c_6\lambda .
+\]
+By \eqn{maximum} the desired result follows in this range, since
+$(r-\rho)^2+1-u\le2$.
+
+It remains to control $1-u$ when $r\ge\rho/2$. We already know
+$L_e\ge\min(c_2,b)(r-\rho)^2$ and $L_e\ge(1-u)F_t$.
+Since $A\ge-f$ and $1/x\le 2/\rho<10$ throughout the integral,
+$J_t\le11F_t-E_t(r)$. If $L_e<b/2$ this forces $F_t\ge b/22$.
+For larger $L_e$ use $1-u\le1$. Taking half the smaller of
+the two resulting constants proves the assertion.
+\end{proof}
+
+Combining \eqn{uniform} and \lemref{band} controls the sum of the two
+defects over the selected pairs. The reference height can follow any
+sequence with $\tau\to0$ and $a/\tau\to0$. In the rest of the paper
+we take $\tau=N^{-1/2}$ and $a=\D(P)$. For $Na\to\gamma$,
+\[
+ \sum_e L_e(\tau)=o(N).
+\]
+In particular, except for $o(N)$ pairs in a fixed band, the rescaled
+coordinate product is close to $1/\sqrt5$. The precise identity is
+\begin{equation}\label{eq:product}
+ N w_e v_e=(Na)u_e r_e,\qquad \gamma\rho=1/\sqrt5 .
+\end{equation}
+This conclusion holds for every fixed positive tolerance. More
+precisely, for $1\le Na\le3$ and $0<\eps\le1$ the number of these
+pairs with product error at least $\eps$ is
+$O_{K_0,d}((|Na-\gamma|+N^{-1/2})N/\eps^2)$. Indeed, every interval
+$(v,H)$ under consideration contains a positive point of a grid in
+$[0,(K_0+d)\tau]$ of mesh less than $d\tau$. The active count on
+this grid bounds the total number of pairs in the band by
+$O_{K_0,d}(N)$. Sum the squared errors in \eqn{product}, each
+bounded by a constant times $(Na-\gamma)^2+(r-\rho)^2+1-u$, and
+use \eqn{uniform} and \lemref{band}.
+
+
+\section{Passing to a random window}\label{sec:window}
+
+Work in the square of side $\sqrt N$, so that a physical height of
+$\tau=N^{-1/2}$ has become one. We use a bar to denote lengths in
+these enlarged coordinates. The centre is uniform in the enlarged
+square. A fixed window means a bounded set translated to that centre.
+
+\subsection{Tightness, perturbations and selection}
+
+For $g\ge0$ continuous of compact support, integration over the centre
+gives
+\begin{equation}\label{eq:first}
+ \E\langle g,\Xi_N\rangle
+   =\frac1N\sum_{p\in P_N}\int_{[0,\sqrt N]^2}
+            g(\sqrt Np-z)\dd z
+   \le\int_{\R^2}g .
+\end{equation}
+This proves tightness. Indeed, take functions at least one on successive
+centred squares of integer radii. By Markov's inequality choose a bound
+for each integral so that the failure probabilities have arbitrarily
+small sum. The simultaneous bounds give relative compactness by
+diagonal extraction of the finitely many atoms in increasingly large
+windows. Multiplicities are retained in this argument. We use the
+standard fact that the space of locally finite point measures with the
+vague topology is Polish, and the usual weak compactness theorem for
+probability measures \citep{kallenberg,billingsley}.
+
+It suffices to treat generic sets. A perturbation of at most $N^{-3}$
+per coordinate changes the normalized dispersion by $o(1)$. For every
+fixed test function the change in its integral against the random point
+measure tends to zero in mean absolute value. Indeed, apply the proof
+of \eqn{first} with $g$ equal to the supremum of the test differences
+over translations of sup norm at most $N^{-5/2}$. The functions then
+converge uniformly to zero with support in a fixed compact set.
+For the formal proof we can even choose the perturbation after fixing
+a finite family of tests, making the change in each sum smaller than a
+prescribed tolerance at \emph{every} centre.
+
+Apply \eqn{uniform} in both coordinate orders. Choose $\eta_N\downarrow0$
+slowly enough that only $o(N)$ pairs have $L_e(\tau)>\eta_N$ in either
+order. Mark the first endpoint in the respective order for each of these
+pairs. The probability that a fixed window contains any mark is $o(1)$,
+by a union bound using area divided by $N$. The same holds for meeting
+the boundary. By a diagonal choice the window radius in both statements
+can tend slowly to infinity.
+
+Fix a support point $\nu$ of a subsequential limit. Every open
+neighbourhood of it has probability bounded below by a positive number
+eventually along that subsequence, by the open-set inequality for weak
+convergence. Take neighbourhoods given by finitely many test
+inequalities. Apply this bound with half the tolerance. The mean
+perturbation estimate and a union bound then give a positive lower
+bound for the perturbed samples in the original neighbourhood.
+Using a decreasing countable base of such neighbourhoods, select a
+further subsequence and centres avoiding marks and boundaries in the
+growing windows, with the perturbed configurations converging vaguely
+to $\nu$.
+Thus every sequence of visible pairs whose first endpoints stay bounded
+has loss tending to zero in its coordinate order. By \lemref{band}
+and \eqn{product}, whenever also
+\begin{equation}\label{eq:buffers}
+ \bar v\le K_0,\qquad \bar H-\bar v\ge d>0 ,
+\end{equation}
+we have $\bar w\bar v\to1/\sqrt5$. The constants in \eqn{buffers}
+can depend on the chosen window.
+
+\subsection{Ruling out collisions}
+
+Every bounded open rectangle of area greater than $\gamma$ contains a
+compact rectangle whose interior still has area greater than $\gamma$.
+The interior is eventually hit, so vague convergence on the larger
+compact rectangle forces a point of $\nu$ inside the original open
+one. This deterministic argument applies to all rectangles at the
+chosen support point.
+
+There can be no repeated atom. Suppose otherwise and enclose such an
+atom in a small closed square with no other atom and no boundary mass.
+Eventually the approximations have exactly the given multiplicity there,
+and those points approach the atom. Take two consecutive in horizontal
+order within this square. Their pair is visible. Both clearances are
+bounded below by a fixed positive number in enlarged coordinates, since
+the vertical strip between them is empty inside the square.
+Equation~\eqn{buffers} forces the product of their gaps to approach
+$1/\sqrt5$, a contradiction.
+
+If two atoms shared an abscissa, choose consecutive ones along that
+vertical line. A thin closed rectangular neighbourhood of the segment
+contains just the two, both in its interior, with no boundary mass.
+The same argument gives a visible pair of bounded height whose width
+tends to zero and whose two clearances stay positive. Swapping the axes
+excludes shared ordinates. This explains why a proof which assumes a
+simple point process from the start could miss an essential step.
+
+For any visible pair of $\nu$, its closed spanning box now contains
+just the endpoints. Thicken it a little while keeping this property.
+The two approximating points are visible, and the thickening supplies
+fixed positive clearances. We conclude that
+\begin{equation}\label{eq:vis}
+ \abs{(q_1-p_1)(q_2-p_2)}=c_* \defeq 1/\sqrt5
+ \qquad\text{for every visible pair }p,q\text{ of }\nu .
+\end{equation}
+Every pair of distinct points has absolute coordinate product at least $c_*$. To see this,
+minimize the product over pairs inside its closed spanning box.
+Local finiteness gives a minimum. A point strictly inside the box of a
+minimizing pair would give a still smaller product.
+
+
+\section{How one visible pair determines the lattice}\label{sec:lattice}
+
+This step is deterministic. The bounded empty area guarantees at least
+two points, so a visible pair exists. Let $e=q-p=(w,v)$ be any
+\emph{oriented} visible vector. Translate and divide by its signed
+coordinates so that $p=(0,0)$ and $q=(1,1)$. The product in \eqn{vis}
+is now one. In the vertical strip $0<x<1$ there is a point below
+height zero, since otherwise the empty area would be unbounded.
+Choose the highest such point $(b,-a_1)$ by local finiteness. The strip
+has no other point at heights between $-a_1$ and $1$ by maximality,
+visibility and the exclusion of coordinate ties. Both pairs from
+$(b,-a_1)$ to $p$ and $q$ are visible. Their products imply
+\[
+ ba_1=1,\qquad (1-b)(1+a_1)=1,\qquad
+ a_1=\ph,\quad b=1/\ph .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.94,every node/.style={font=\small}]
+\begin{scope}[x=1.23cm,y=1.23cm]
+\fill[mist] (0,-1.618) rectangle (1,1);
+\draw[deepsea,dashed] (0,-1.95)--(0,1.45) (1,-1.95)--(1,1.45);
+\draw[deepsea,thick] (0,0)--(1,1);
+\draw[rust,thick] (0,0)--(.618,-1.618)--(1,1);
+\draw[gray,dotted] (0,-1.618)--(1,-1.618) (0,0)--(1,0) (0,1)--(1,1);
+\foreach \x/\y in {0/0,1/1,.618/-1.618} \fill[deepsea] (\x,\y) circle (.065);
+\node[left] at (0,0) {$(0,0)$};
+\node[right] at (1,1) {$(1,1)$};
+\node[right] at (1,-1.618) {$(\ph^{-1},-\ph)$};
+\end{scope}
+\begin{scope}[shift={(8,0)},scale=.77]
+\clip (-3.8,-3.15) rectangle (3.8,2.8);
+\foreach \i in {-3,...,3}{
+\draw[gray!45] ({\i-4*1.618},{\i+4*.618})--({\i+4*1.618},{\i-4*.618});
+\draw[gray!45] ({\i*1.618-4},{-\i*.618-4})--({\i*1.618+4},{-\i*.618+4});}
+\foreach \i in {-3,...,3}{\foreach \j in {-3,...,3}{
+\fill[deepsea] ({\i+\j*1.618},{\i-\j*.618}) circle (.092);}}
+\draw[deepsea,very thick,->] (0,0)--(.94,.94);
+\draw[rust,very thick,->] (0,0)--(1.53,-.585);
+\node[above left,fill=white,inner sep=1pt] at (.92,1.04) {$e$};
+\node[below right,fill=white,inner sep=1pt] at (1.47,-.72) {$Me$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the first point below the empty square is forced by
+two product equalities. Right, iterating the two directions generates
+the lattice, displayed in the normalized coordinates.}
+\label{fig:forced}
+\end{figure}
+
+Return to the original coordinates and put $M=\operatorname{diag}(\ph,\psi)$.
+The point just found gives a visible vector $M^{-1}e$ from $p$.
+Exchanging the axes in the same construction gives $-Me$.
+Composing the two operations gives $-e$, hence we have all four
+vectors $\pm e,\pm Me$ at $p$. At the other end of any such step
+we have the reverse visible vector, so the same operations recover
+all four directions again. Induction gives
+\[
+ p+\Z e+\Z Me\ \subseteq\ \operatorname{supp}\nu .
+\]
+The absolute determinant is $\sqrt5\,|wv|=1$. To exclude extra
+points, expand any displacement from $p$ in this basis and round
+both coefficients to the nearest integers. With remainders
+$\alpha_1,\alpha_2\in[-1/2,1/2]$, the residual coordinate product
+in absolute value is
+\[
+ c_*\,|\alpha_1^2+\alpha_1\alpha_2-\alpha_2^2|
+ \le 3c_*/4 .
+\]
+The lower bound for all distinct points forces the residual to vanish.
+Replacing $e$ by $\pm e$ or $\pm Me$ makes both coordinates positive.
+Since $M^2=M+I$, this change preserves the generated lattice.
+The resulting lattice is some $\lam_s$.
+
+\subsection{Shape and phase}
+
+The parameter $s$ is unique modulo multiplication by $\ph^2$.
+If two lattices agree and their scale ratio is $1\le\lambda<\ph^2$,
+then $(\lambda,\lambda^{-1})=(i+j\ph,i+j\psi)$ for integers $i,j$.
+Thus $j=(\lambda-\lambda^{-1})/\sqrt5\in[0,1)$, so $j=0$ and
+$\lambda=1$. For translates, first pass to difference sets.
+These lattices and their translates form a compact family. Take
+$1\le s\le\ph^2$ and the two basis coefficients of the translation in
+$[0,1]$. The parameterization is continuous since only bounded
+integer indices enter any compact observation window. Uniqueness makes
+the shape, viewed modulo its period, a continuous function on the family.
+
+The limiting law is stationary. A fixed translation of the enlarged
+centre domain changes a fraction $O(N^{-1/2})$ of its area, and
+translation acts continuously on point measures. The point-measure space is second countable, so its law gives full mass to
+its support. For a bounded continuous observable, stationarity allows us
+to average the observable over translations in a square of side $T$.
+On each translated lattice this tends, as $T\to\infty$, to the Haar
+average over the corresponding torus, by tiling with fundamental cells
+and discarding the cells meeting the boundary. Dominated convergence
+proves the asserted mixture with mixing law given by the shape.
+Its intensity is one by integration over a cell of area one.
+This finishes \thmref{local}.
+
+For a fixed shape, intersect the lattice with increasingly large squares
+and rescale to the unit square. The point count in a square of side $T$
+is $T^2+O_s(T)$ by the same cell argument. The covering property in the
+next section and \lemref{universal} show that the normalized dispersion
+tends to $\gamma$. The rescaling factor in the local view is $\sqrt{N(T)}/T\to1$,
+where $N(T)$ is the point count. The phase of the uniform centre
+becomes Haar, and boundaries have vanishing probability in every fixed window. This
+realizes every single-shape law.
+
+\paragraph{Why the centre matters.}
+Use the unnormalized lattice
+$\lam=\{(z-k\ph,z-k\psi):z,k\in\Z\}$ in $(-T,T)^2$.
+Add the points $(4j+1/2,4j+1/2)$ for $j\in\Z$ with $|4j|\le T-2$.
+The open rectangle $(-1,0)\times(-1-\ph,-1+\ph^2)$ is still empty.
+Indeed translating it by the lattice vector $(1,1)$ gives
+$(0,1)\times(-\ph,\ph^2)$, where the two nearest nonzero rows
+touch its horizontal sides. No new point lies in the original horizontal
+interval. The added $O(T)$ points leave the asymptotic density unchanged.
+The rescaled sets remain asymptotically optimal, but the view from the
+origin contains a pair with limiting product $1/(4\sqrt5)$.
+For a random centre the probability of seeing any added point in a
+fixed window is $O(1/T)$.
+
+
+\section{A shortage at every prescribed large area}\label{sec:reverse}
+
+We now prove the left side of \thmref{gap}. The covolume of $\lam$
+is $\sigma=\sqrt5$. Write $V$ for Euclidean window area divided by
+$\sigma$. The covering threshold $\ph^3$ is in Euclidean units. A lattice point $(X,Y)=(z-k\ph,z-k\psi)$
+has $Y=X+k\sigma$.
+
+\subsection{Windows and rotations}
+
+We recall the elementary covering argument of
+\citet[Lemma 4.2]{huang}. The linear map
+$\operatorname{diag}(\ph,\psi)$ preserves $\lam$ and absolute area.
+Use an integer power to move the width $w$ of a box into
+$(1,\ph]$. If $w h>\ph^3$, its height $h$ is greater than one
+and $w+h>2+\sigma$, since $w+\ph^3/w$ decreases on this interval
+to $\ph+\ph^2$. For the box $(l,r)\times(b,t)$ choose an integer
+\[
+ (b-r+1)/\sigma< k <(t-l-1)/\sigma .
+\]
+The interval has length greater than one. The intersection of
+$(l+k\ph,r+k\ph)$ and $(b+k\psi,t+k\psi)$ also has length
+greater than one. It contains an integer $z$, giving the required
+point. The empty box in \secref{lattice} attains $\ph^3$.
+The normalized lattices $\lam_s$ therefore have empty area $\gamma$.
+
+In particular $(0,1)\times(0,(N+1)\sigma)$ contains exactly $N$
+points, one in each row $1\le k\le N$, since $k\ph$ is nonintegral
+for nonzero $k$. Separate scaling of the two coordinates gives
+$d_N\le\gamma/(N+1)$. For the improvement we allow the width to vary.
+
+\begin{proposition}[Prescribed area]\label{prop:short}
+Put $q_0=\ph^8$ and $Q_0=q_0^m$ with $m$ a positive integer.
+For every real $V\ge10000Q_0^2$ there are $3/2\le u\le8/5$,
+a positive integer $n$ and a real $a$ such that $nu=V$ and
+\[
+ (a,a+u]\times(a,a+n\sigma)
+ \quad\text{has fewer than}\quad V-m/4+2
+ \quad\text{points of }\lam .
+\]
+\end{proposition}
+
+For the remainder of this section $m$ is a block count, $a$ a phase
+and $u$ a width. Since $u<\sigma$, the rows in the window are
+$0\le k<n$. Their total count is
+\[
+ L_n(a)=\sum_{k=0}^{n-1}g(a+k\ph),\qquad
+ g(x)=\lfloor x+u\rfloor-\lfloor x\rfloor .
+\]
+In particular $L_{d+e}(a)=L_d(a)+L_e(a+d\ph)$.
+Our construction first reserves several short blocks, each saving a
+fixed fraction of a point relative to its expected count. The rest of
+the rows form a long block. The main issue is to fix the product $nu$
+exactly without losing those savings to the phase of the long block.
+
+We use two consequences of the lattice geometry.
+\begin{enumerate}
+\item If $\delta=\beta_0-\alpha_0\in(0,1]$ and
+$\delta(\sigma(B_0-A_0)-\delta)>\ph^3$, there are integers $k,z$ with
+$A_0<k<B_0$ and $\alpha_0<z-k\ph<\beta_0$. Apply the covering result
+to $(\alpha_0,\beta_0)\times
+(\beta_0+\sigma A_0,\alpha_0+\sigma B_0)$ and subtract coordinates.
+\item For integers $0<k<32Q_0$ and $z$, one has
+$|z-k\ph|>1/(128Q_0)$. Otherwise $|z-k\psi|<97Q_0$, although
+$(z-k\ph)(z-k\psi)=z^2-zk-k^2$ is a nonzero integer.
+\end{enumerate}
+
+\subsection{Choosing the width and the long block}
+
+Define integers $H_j,F_j$ by
+\[
+ (H_0,F_0)=(1,0),\qquad
+ (H_{j+1},F_{j+1})=(34H_j+21F_j,\ 21H_j+13F_j).
+\]
+Using $q_0=21\ph+13>40$, induction gives
+\begin{equation}\label{eq:fib}
+ H_j-F_j\ph=q_0^{-j},\quad H_j-F_j\psi=q_0^j,\quad
+ H_j^2-H_jF_j-F_j^2=1.
+\end{equation}
+Hence $F_j<q_0^j/2$, $F_{j+1}>q_0 F_j$ and
+$B_0'=\sum_{j=1}^m F_j<Q_0$.
+
+There is a closed interval $[l,h]\subset[3/2,8/5]$ of length
+$1/(12F_m)$ such that for every $u$ in the interval
+\begin{equation}\label{eq:frac}
+ \{F_j u\}\in[1/4,1/3]\qquad (1\le j\le m),
+\end{equation}
+where braces denote fractional part. At stage $j$ dilate the current
+interval by $F_j$, keep an integer translate of $[1/4,1/3]$ inside
+it, and divide by $F_j$. The dilated length is initially $21/10$
+and subsequently greater than $40/12$.
+
+The interval
+\[
+ (V/h-B_0',V/l-B_0')
+\]
+has positive lower endpoint and length at least $V/(48F_m)>400Q_0$.
+Apply the first lattice consequence to it with
+$(\alpha_0,\beta_0)=(-1/(128Q_0),0)$. Indeed the required area
+exceeds $6$. We obtain a positive integer $t$ in the interval and an
+integer $z$ with
+\[
+ 0<\Delta=t\ph-z<1/(128Q_0).
+\]
+Set $n=B_0'+t$ and $u=V/n$. This enforces \eqn{frac} and the
+prescribed area simultaneously.
+
+\subsection{Placing the phase}
+
+There is a phase $a_0$ with $L_t(a_0)<tu+1$. For each real $x$,
+\[
+ \sum_{i=0}^{t-1}g(x+iu)=\lfloor x+tu\rfloor-\lfloor x\rfloor<tu+1 .
+\]
+Sum this for $x=k\ph$, $0\le k<t$, and interchange the two finite
+sums. One of the phases $iu$ works.
+
+We can move this phase to a number $\theta\in(0,1/(8Q_0))$ at a
+cost of at most one point. Apply the first lattice consequence with
+$A_0=0$, $B_0=32Q_0$, $\alpha_0=a_0-1/(8Q_0)$ and $\beta_0=a_0$.
+It gives $0<J<32Q_0$ and $z'\in\Z$ with
+$\theta=a_0+J\ph-z'$ in the desired interval. Periodicity and the
+two decompositions of $L_{t+J}(a_0)$ give
+\[
+ L_t(\theta)-L_t(a_0)
+  =\sum_{i=0}^{J-1}\big[g(a_0+i\ph+\Delta)-g(a_0+i\ph)\big].
+\]
+Writing $x=a_0+i\ph$, each summand is at most
+$\lfloor x+u+\Delta\rfloor-\lfloor x+u\rfloor$. These upper bounds
+are zero or one. Two ones would give two integers in the corresponding intervals
+$(x+u,x+u+\Delta]$. Subtracting gives an integer within $\Delta$
+of $k\ph$ for some $0<k<J$, contradicting the spacing estimate.
+Thus $L_t(\theta)<tu+2$.
+
+\subsection{Counting the short blocks}
+
+Start at $a=\theta-B_0'\ph$ and put the short blocks of lengths
+$F_1,\ldots,F_m$ in increasing order before the $t$ rows just chosen.
+By \eqn{fib}, block $j$ begins at a phase represented modulo one by
+\[
+ a_j=\theta+\sum_{i=j}^m q_0^{-i}.
+\]
+This order keeps $a_j>q_0^{-j}$, while
+$F_j a_j<\frac12(1/8+40/39)<3/5$.
+Abbreviate $H=H_j$, $F=F_j$, $M=\lfloor Fu\rfloor$.
+For $0\le k<F$ the phase is $kH/F+e_k$ with
+$0<e_k=a_j-kq_0^{-j}/F<3/(5F)$.
+Since $Fe_k+\{Fu\}<1$, the two floors give
+\[
+ g(a_j+k\ph)=
+ \left\lfloor\frac{kH+M}{F}\right\rfloor-
+ \left\lfloor\frac{kH}{F}\right\rfloor .
+\]
+This identity also holds when a numerator is divisible by $F$.
+The error is on the required side of the integer. To sum, put
+$\chi(k)=\lfloor kH/F\rfloor-kH/F$. It is $F$-periodic and
+$H^2=1+F(H+F)$, so the last difference equals
+$M/F+\chi(k+MH)-\chi(k)$. The sum over the block is exactly $M$.
+By \eqn{frac} the saving is at least $1/4$. The $m$ blocks,
+followed by the long block at phase $\theta$, prove
+Proposition~\ref{prop:short}.
+
+Finally, for $m\ge16$ and $N\ge10000q_0^{2m}$ take $V=N+m/8$.
+The window contains at most $N$ points. Scale to the square and
+add distinct points if necessary. Every empty open rectangle pulls
+back to an empty one for the lattice, so
+\begin{equation}\label{eq:lower}
+ d_N\le\frac{\gamma}{N+m/8},\qquad
+ \gamma-Nd_N\ge\frac{\gamma m}{8N+m}.
+\end{equation}
+For instance $m=\lfloor\log N/(1+\log 10000+2\log q_0)\rfloor$
+works once $N$ is sufficiently large. This completes \thmref{gap}.
+
+
+\section{Scope and verification}\label{sec:scope}
+
+\paragraph{Comparison with lattice point estimates.}
+Classical discrepancy theory for admissible lattices gives a uniform
+absolute error $O(\log(2+V))$ for rectangular windows of area $V$
+in covolume units \citep[Theorem 1.1]{skriganov}. It applies here
+because the absolute coordinate product of every nonzero vector of
+$\lam$ is at least one. Lower bounds on an absolute remainder over
+independently shortened sides, such as \citet[Theorem 1]{levin},
+do not prescribe a shortage or the product of the side lengths.
+Proposition~\ref{prop:short} requires a shortage at the prescribed
+product.
+
+For context, the logarithmic saving is sharp within the restricted
+family of unmodified rectangular cuts of $\lam$. Here is the argument
+using the cited discrepancy upper bound. If a window has large $V$,
+a power of the lattice unit makes both sides comparable to $\sqrt V$.
+Such a window contains a lattice translate of the fixed empty box in
+\secref{lattice}, since the lattice has bounded covering radius.
+The dispersion of the normalized cut is therefore exactly $\gamma/V$.
+The point count $N=V+O(\log(2+V))$ bounds the saving by $O((\log N)/N)$.
+For the converse, start with the open version of the shortage window
+of \eqn{lower} and increase its height until it contains exactly $N$
+points. Heights of lattice points are distinct, and the fixed strip
+of width greater than one has infinitely many points above it.
+The normalized area can only increase. This restricted comparison
+places no matching upper bound on the saving for arbitrary point sets.
+
+\paragraph{Comparison with consecutive gaps.}
+Here is a way to read the shortage in terms of a rotation, which also
+explains what follows directly from earlier results. For $n>r$ let
+$M_n^{(r)}$ be the largest length of $r$ consecutive gaps among
+$-k\ph\bmod 1$, $0\le k<n$. Reflection and translation leave this
+maximum unchanged. This is the golden rotation studied by \citet{cs}.
+An open arc $(a,a+w)$ attaining the maximum has $r-1$ interior points.
+As $0<w<1$, the rectangle
+$(a,a+w)\times(a,a+n\sigma)$ contains exactly $r-1$ lattice points.
+Its normalized area is $nw$. For $r=N+1$, the one-sided bound of
+\citet[Theorem 1.1]{korsky} therefore already implies
+$\gamma-Nd_N\gg\sqrt{\log N}/N$. The logarithmic estimate for the
+ratio of longest to shortest spans there does not by itself specify
+the longer side's excess over the mean.
+
+In fact the supremum of normalized areas of open rectangles with at
+most $r-1$ lattice points equals $\limsup_{n\to\infty}nM_n^{(r)}$.
+The preceding construction gives one inequality. For the other, use
+even powers of the lattice unit to make the width $w$ of such a
+rectangle tend to zero, keeping its normalized area $V$ fixed.
+Writing the rectangle as $(a,a+w)\times(b,b+h)$, the consecutive
+integers satisfying
+\[
+ b-a< k\sigma < b+h-a-w
+\]
+give $n=h/\sigma+O(1)$ complete rows. On these rows the arc of
+length $w$ contains at most $r-1$ rotation points, so $w\le M_n^{(r)}$
+and $nw\to V$. In particular the shortage construction and the
+discrepancy upper bound give logarithmic order for this excess
+$\limsup_n nM_n^{(r)}-r$ as $r\to\infty$ for the fixed
+golden rotation. They do
+not settle the corresponding infimum over all sequences.
+
+\paragraph{Formal scope.}
+The accompanying Lean development starts with finite subsets of the
+closed square, allows ties in either coordinate and uses open
+rectangles. Its verification entry checks both sides of \thmref{gap}
+and the support assertion of \thmref{local}. It includes the strip
+counts, the signed weights, the polynomial identities, the induction,
+the finite shortage construction and the passage from finite tests to
+the lattice. Lean gives a scale $s>0$. The normalization to
+$1\le s<\ph^2$ uses the period in \secref{intro}.
+The probability statement assumes convergence of the distributions of
+all finite vectors of test integrals and identifies every functional
+whose finite test neighbourhoods have positive probability under the
+limiting law. The geometric proof also gives this conclusion under a
+positive limsup condition for each such neighbourhood. Different
+neighbourhoods may use different subsequences.
+
+For point measures, the first moment estimate gives tightness,
+shifting the centre gives stationarity, and second countability gives
+full mass to the support. These facts, the Haar description, realization
+examples, the count obtained by summing the band estimate and the
+comparisons in this section are paper arguments outside the formal
+verification target. In particular, a family of individually measurable coordinates
+need not define a point measure sample by sample. We make the almost
+sure assertion on the space of point measures.
+
+\paragraph{Provenance and status.}
+This work builds on the strip method, golden constants and lattice
+covering argument of \citet{huang}. The logarithmic average in
+\citet{kelvin} motivated the fixed-scale question. Huang's companion
+repository formalizes the earlier limit theorem. Our Lean proofs
+implement the arguments developed here. OpenAI Codex agents developed the proofs, wrote and checked
+the Lean and Python code, searched the literature, drafted the manuscript
+and performed cross-checks. This preprint has not been peer reviewed.
+
+
+\appendix
+\section{Reproducing the polynomial certificates}\label{sec:cert}
+
+Here is a finite recipe for checking the algebra behind
+\lemref{pair}. In particular it specifies the polynomials without a
+long table of coefficients. All coefficient calculations take place
+in $\Z[\ph]$. Store $a+b\ph$ as $(a,b)$ and use
+\[
+ (a,b)(c,d)=(ac+bd,ad+bc+bd).
+\]
+For signs use the real embedding $\ph=(1+\sqrt5)/2$.
+The coefficients have no rounding uncertainty. It suffices to use
+$3/2<\ph<2$ for every sign test below.
+
+\subsection{One variable}
+
+For the variable $z=\ee^t$ write
+\[
+ P_i=\frac{z}{z+\ph^i},\quad W_i=\frac{z\ph^i}{(z+\ph^i)^2},\quad
+ \mathcal H(g)=2\ph^3g_3-\ph(g_1+g_2+g_3),\quad
+ L_i=P_i-P_{i+2}.
+\]
+Use $\partial=z\dd/\dd z$ and the following rational functions, which
+include the factor $c_0$ from \eqn{shifts},
+\[
+ H_*=\mathcal H(W),\qquad
+ J_*=-mH_*+L_1+L_2+L_3,\qquad
+ B_*=m^2H_*+L_1-L_2-L_3 .
+\]
+Let $D_f=\prod_{i=1}^3(z+\ph^i)^3$,
+$D_+=(z+\ph^4)^2(z+\ph^5)^2$ and $D_A=D_fD_+$.
+The numerators after cancelling $z^2$ are
+\[
+ n_f=D_f(H_*+\partial H_*)/z^2,\qquad
+ n_A=D_A(J_*-\partial J_*)/z^2,\qquad
+ n_B=D_0 B_*/z^2 .
+\]
+These are polynomials of degrees $5,9,4$, respectively. For instance
+the constant coefficient of $n_f$ is $(4524,7320)$ and its leading
+one is $(60,96)$. In this notation $f(\log z)=z^2 n_f/(c_0D_f)$,
+and the other two weights have the analogous formulas.
+Set $D_a=n_fD_+$, so $a_0=n_A/D_a$.
+Here primes denote ordinary polynomial derivatives. Form
+\[
+ U_f=n_fD_f'-n_f'D_f,\qquad U_a=n_AD_a'-n_A'D_a,\qquad
+ V_a=2U_a D_a'-U_a'D_a .
+\]
+The table gives all coefficient tests. Each row lists the number of
+strictly positive coefficients, counting each polynomial separately.
+There are no other nonzero coefficients.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Polynomial & Degree & Positive coefficients\\
+\midrule
+$n_f,\ n_B$ & $5,\ 4$ & $6,\ 5$\\
+$D_a+n_A,\ D_a-n_A$ & $9,\ 9$ & $10,\ 10$\\
+$256D_f-n_f,\ 256D_f-z^4 n_f$ & $9,\ 9$ & $10,\ 10$\\
+$U_f,\ U_a,\ V_a$ & $13,\ 16,\ 24$ & $14,\ 17,\ 25$\\
+\bottomrule
+\end{tabular}
+\caption{Univariate checks. Multiplication is ordinary coefficient
+convolution with the pair product above.}
+\label{tab:univ}
+\end{table}
+
+For explicit expansion before division, use
+$\partial P_i=W_i$ and
+$\partial W_i=z\ph^i(\ph^i-z)/(z+\ph^i)^3$.
+Cancel the displayed denominators against their respective products
+one summand at a time. In each numerator the coefficients of $1,z$
+vanish. The second row of Table~\ref{tab:univ} gives $|A|\le f$.
+The third gives $f(\log z)\le256\min(z^2,z^{-2})$ since $c_0>1$.
+For example the last coefficient of $256D_f-z^4n_f$ is
+$196-96\ph>0$. The last row gives \eqn{derivs} by the quotient rule.
+
+\subsection{Two variables}
+
+Differentiating \eqn{primitive} gives
+\[
+ C_t'(b)=-(h+j)(t)-I_bh+h(t+\log b)+j(t+\log b)/b.
+\]
+A primitive of $h$ at $\log z$ is $\mathcal H(P)/c_0$. Define
+\[
+ R_*=D_0(H_*+\mathcal H(P)),\qquad
+ T_*=D_0J_*/z,\qquad U_*=D_0 B_*/z .
+\]
+Their degrees are $8,5,5$. In $G_t'(r)$ the terms depending only
+on $t$ cancel. The numerator on the left of \eqn{factor} equals
+\begin{align*}
+ \mathcal N(x,y)={}&
+  \big(R_*(x)+(2y-x)(T_*(x)+U_*(x))\big)D_0(y)\\
+ &-\big(R_*(y)+(2y-x)T_*(y)\big)D_0(x) .
+\end{align*}
+Here $2y-x=Z$, and $U_*$ comes from the moving lower endpoint of
+$E_t$. To reproduce the factorization, start with
+$\mathcal Q=0$ and repeatedly take the highest positive power $y^j$
+in the current remainder. If its coefficient is $b_j(x)$, add
+$b_j(x)y^{j-1}$ to $\mathcal Q$ and subtract
+$(y-\ph^2x)b_j(x)y^{j-1}$ from the remainder. The final remainder
+is zero. There are 74 nonzero monomials of total degrees 1 through 13
+in $\mathcal Q$.
+
+For clarity, the checks on the two cones use the following exact
+loop. For each term $c x^i y^j$ and substitution
+$(x,y)=(16u+bv,23u+v)$, add to the coefficient of
+$u^{i+j-h-k}v^{h+k}$ the quantity
+\[
+ c\binom ih\binom jk16^{i-h}23^{j-k}b^h,
+ \qquad 0\le h\le i,\quad 0\le k\le j .
+\]
+Use $b^0=1$ also at $b=0$. For $b=0$ all 89 nonzero coefficients
+are positive. The coefficient of $v^8$ is $10336+16724\ph$.
+For $b=2$ the 13 terms independent of $v$ have positive coefficients,
+and all 91 remaining nonzero coefficients are negative. In particular
+the second substitution gives a decreasing function of $v$ for fixed
+$u>0$. This proves \eqn{cone}. Signs here refer to real values.
+For example the coefficient of $u^{13}$ in both substitutions is
+$-211054565309546496+148450889567305728\ph>0$.
+
+The accompanying exact-arithmetic program reproduces both groups of
+sign checks. The formal proof checks identities and inequalities over the
+reals without taking that program's output on trust.
+
+
+
+\begin{thebibliography}{10}
+\bibitem[Billingsley(1999)]{billingsley}
+Patrick Billingsley.
+\href{https://doi.org/10.1002/9780470316962}{\emph{Convergence of Probability Measures}}.
+Wiley, second edition, 1999.
+
+\bibitem[Cl\'ement and Steinerberger(2025)]{cs}
+Fran\c{c}ois Cl\'ement and Stefan Steinerberger.
+\href{https://arxiv.org/abs/2511.14637}{Balanced stick breaking}.
+arXiv:2511.14637, 2025.
+
+\bibitem[Huang(2026)]{huang}
+Tianyu Huang.
+\href{https://arxiv.org/abs/2612.48008v1}{The optimal dispersion constant of the unit square}.
+arXiv:2612.48008v1, 2026.
+See also the
+\href{https://github.com/tyanyuy3125/formal-computational-geometry/tree/7951cacedbbbdb64551b79b62f1f5421629a424a/unit-square-dispersion}{companion formal development}.
+
+\bibitem[Kallenberg(2017)]{kallenberg}
+Olav Kallenberg.
+\href{https://doi.org/10.1007/978-3-319-41598-7}{\emph{Random Measures, Theory and Applications}}.
+Springer, 2017.
+
+\bibitem[Kelvin Research(2026)]{kelvin}
+Kelvin Research.
+\href{https://github.com/blakestone-x/math/blob/bc7048163447cf66ec2077034471b7555c997328/Discrete-Geometry/Kelvin-Huang-Optimal-Square-Dispersion-Golden-Neighbor-Log-Scale-Rigidity-20261231/manuscript.tex}{Logarithmic-scale golden-neighbor rigidity for optimal planar dispersion}.
+Public manuscript, December 31, 2026. Revision \texttt{bc704816}.
+
+\bibitem[Korsky(2026)]{korsky}
+Samuel Korsky.
+\href{https://arxiv.org/abs/2609.07196v2}{A resolution of the de Bruijn--Erd\H{o}s consecutive-gap problem}.
+Preprint, arXiv:2609.07196v2, 2026.
+
+\bibitem[Kritzinger and Wiart(2020)]{kw}
+Ralph Kritzinger and Jaspar Wiart.
+\href{https://arxiv.org/abs/2007.02297v3}{Improved dispersion bounds for modified Fibonacci lattices}.
+arXiv:2007.02297v3, 2020.
+
+\bibitem[Lachmann and Wiart(2021)]{lw}
+Thomas Lachmann and Jaspar Wiart.
+\href{https://arxiv.org/abs/2109.11222}{On the area of empty axis-parallel rectangles amidst 2-dimensional lattice points}.
+arXiv:2109.11222, 2021.
+
+\bibitem[Levin(2013)]{levin}
+Mordechay B. Levin.
+\href{https://arxiv.org/abs/1307.2080}{On the lower bound in the lattice point remainder problem for a parallelepiped}.
+arXiv:1307.2080, 2013.
+
+\bibitem[Skriganov(1994)]{skriganov}
+M. M. Skriganov.
+\href{https://www.mathnet.ru/eng/aa459}{Constructions of uniform distributions in terms of geometry of numbers}.
+\emph{Algebra i Analiz}, 6(3):200--230, 1994.
+\end{thebibliography}
+\medskip
+\noindent\small This text and the original figures are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\end{document}

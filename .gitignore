@@ -1,0 +1,10 @@
+.lake/
+lake-manifest.json
+*.olean
+*.olean.*
+*.ilean
+*.ir
+__pycache__/
+paper/jmlr2e.sty
+paper/.jmlr-*/
+paper/build/

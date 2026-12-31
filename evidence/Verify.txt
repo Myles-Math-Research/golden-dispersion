@@ -1,0 +1,64 @@
+def Golden.PowerClaim : Prop :=
+∃ k,
+  0 < k ∧
+    ∃ C, 0 < C ∧ ∃ N₀, ∀ N ≥ N₀, 0 ≤ Golden.gamma - ↑N * Golden.d N ∧ ↑N * (Golden.gamma - ↑N * Golden.d N) ^ k ≤ C
+def Golden.LocalClaim : Prop :=
+∀ (P : ℕ → Finset Golden.Pt),
+  (∀ (j : ℕ), Golden.InSquare (P j)) →
+    (∀ (m : ℕ), ∃ j₀, ∀ j ≥ j₀, m ≤ (P j).card) →
+      (∀ (ε : ℝ), 0 < ε → ∃ j₀, ∀ j ≥ j₀, |↑(P j).card * Golden.disp (P j) - Golden.gamma| < ε) →
+        ∀ (L : (Golden.Pt → ℝ) → ℝ), Golden.LocalSupport P L → Golden.GoldenLawSupport L
+Golden.Verified.two_sided :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ n₀, ∀ n ≥ n₀, c * Real.log ↑n / ↑n ≤ Golden.gamma - ↑n * Golden.d n ∧ Golden.gamma - ↑n * Golden.d n ≤ C / √↑n
+Golden.Verified.random_centre.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {X : Ω → (Golden.Pt → ℝ) → ℝ} {P : ℕ → Finset Golden.Pt} {L : (Golden.Pt → ℝ) → ℝ}
+  (hP : ∀ (j : ℕ), Golden.InSquare (P j)) (hN : ∀ (m : ℕ), ∃ j₀, ∀ j ≥ j₀, m ≤ (P j).card)
+  (ha : ∀ (ε : ℝ), 0 < ε → ∃ j₀, ∀ j ≥ j₀, |↑(P j).card * Golden.disp (P j) - Golden.gamma| < ε)
+  (hw : Golden.Rigid.FiniteWeak P μ X) (hX : ∀ (f : Golden.Pt → ℝ), Golden.Test f → Measurable fun w => X w f)
+  (hs : Golden.Rigid.TestSupport μ X L) : Golden.GoldenLawSupport L
+Golden.root_gap :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 0 < N → 0 ≤ Golden.gamma - ↑N * Golden.d N ∧ ↑N * (Golden.gamma - ↑N * Golden.d N) ^ 2 ≤ C
+Golden.Reverse.lower {N m : ℕ} (hm : 16 ≤ m) (hN : 10000 * (Golden.Reverse.q ^ m) ^ 2 ≤ ↑N) :
+  Golden.gamma * ↑m / (8 * ↑N + ↑m) ≤ Golden.gamma - ↑N * Golden.d N
+Golden.Fast.global_budget :
+  ∃ K C,
+    0 < K ∧
+      0 < C ∧
+        ∀ {P : Finset Golden.Pt} {a τ : ℝ},
+          Golden.Generic P →
+            Golden.disp P ≤ a →
+              0 < τ →
+                a * ∑ e ∈ Golden.Sweep.edges P, Golden.Fast.loss a τ P e ≤
+                  C * (↑P.card * a - Golden.gamma + K * √a + τ + a / τ)
+Golden.Sweep.band_control (K d : ℝ) (hK : 0 < K) (hd : 0 < d) :
+  ∃ c,
+    0 < c ∧
+      ∀ (P : Finset Golden.Pt) (a τ : ℝ),
+        Golden.Generic P →
+          Golden.disp P ≤ a →
+            0 < τ →
+              ∀ e ∈ Golden.Sweep.edges P,
+                Golden.Sweep.v e / τ ≤ K →
+                  d ≤ (Golden.Sweep.H P e - Golden.Sweep.v e) / τ →
+                    c *
+                        ((Golden.Sweep.v e / Golden.Sweep.H P e - Golden.rho) ^ 2 + 1 -
+                          Golden.Sweep.w e * Golden.Sweep.H P e / a) ≤
+                      Golden.Fast.loss a τ P e
+'Golden.Verified.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Verified.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Verified.local_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Verified.random_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Fast.global_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Sweep.band_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Reverse.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Rigid.Approximable.golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Fast.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Fast.off_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Audit.negative_at_log100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Audit.counted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Audit.tied_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golden.Audit.excludes_upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

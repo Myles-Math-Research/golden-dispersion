@@ -1,0 +1,40 @@
+
+Running checks/verify_coefficients.py
+PASS n_f                degree  5  positive  6
+PASS n_B                degree  4  positive  5
+PASS D_a + n_A          degree  9  positive 10
+PASS D_a - n_A          degree  9  positive 10
+PASS 256 D_f - n_f      degree  9  positive 10
+PASS 256 D_f - X^4 n_f  degree  9  positive 10
+PASS U_f                degree 13  positive 14
+PASS U_a                degree 16  positive 17
+PASS V_a                degree 24  positive 25
+PASS exact division, 74 terms in Q, homogeneous degrees 1 to 13
+PASS cone b=0, positive 89, negative 0
+PASS cone b=2, positive 13, negative 91
+
+Running checks/verify_fast.py
+center value: 9 basis coefficients and 1 affine coefficient vanish
+sampled slopes: 273 scales: 13 negative A: 4
+nonzero center derivatives after dropping the endpoint term: 13
+
+Running checks/verify_reverse.py
+CONTROL missing prefix shift: 6065/3948 correct 1548 wrong 1549
+PASS exact special rows 145215 at m = 1, 2, 3
+PASS moving phase: 42084 shifts, 112 hits, 28 low initial phases
+
+Running checks/verify_windows.py
+PASS  873 generic permutations, 12697 exact sweep heights
+PASS  511 grid subsets with boundary and coordinate ties
+CONTROL  tied abscissae give 49 strict-between pairs > 3*14 in one strip
+PASS  14832 directed visible anchors and 15 alternating descent steps
+PASS  exact golden square patches (R, count) [(3, 15), (5, 45), (7, 87), (9, 145)]
+CONTROL  insertions preserve sampled maxima, pair product 1/4 at heights [1,101/100]
+R, lattice sites, added sites, P(see addition), P(see designated pair)
+9 145 3 1/27 1/48
+100 17887 49 49/10000 441/160000
+1000 1788853 499 499/1000000 4491/16000000
+10000 178885439 4999 4999/100000000 44991/1600000000
+PASS  64 exact directed blocker operations
+PASS  28 exact vertical strips, N up to 89
+CONTROL  synthetic fixed-window mean 1, broad means 1/10 1/100 1/1000 1/10000 1/100000
